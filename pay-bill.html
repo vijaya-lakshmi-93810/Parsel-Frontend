@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelPro - Pay Bill</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="page-payment">
+    <div class="dashboard-layout hidden" id="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-box-open"></i> ParcelPro
+            </div>
+            <nav id="sidebar-nav" class="sidebar-nav"></nav>
+            <div class="sidebar-footer">
+                <div style="font-size:0.875rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-circle-user" style="font-size:1.5rem; color:var(--primary-green);"></i> <span id="nav-username"></span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-block" style="text-align:left;"><i class="fa-solid fa-right-from-bracket" style="margin-right:0.5rem;"></i> Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2 id="page-title">Order Confirmation</h2>
+                <div style="color:var(--success-color); display:flex; gap:0.5rem; align-items:center; font-weight:600;">
+                    <i class="fa-solid fa-lock"></i> Secure Checkout
+                </div>
+            </header>
+            
+            <div class="dashboard-content" id="app-container">
+                <div id="pay-bill-container" class="split-layout">
+                    <!-- Left Side: Details -->
+                    <div class="card">
+                        <h3 class="mb-2">Booking Details</h3>
+                        <p class="text-muted mb-3">Please review your booking details before completing the payment.</p>
+                        
+                        <div style="background: var(--card-bg); padding: 1.5rem; border-radius: var(--radius-sm); margin-bottom: 2rem;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                                <span class="text-muted">Booking Reference</span>
+                                <strong id="pay-booking-ref"></strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between;">
+                                <span class="text-muted">Total Amount</span>
+                                <strong id="pay-amount" style="font-size: 1.5rem; color: var(--primary-dark);">₹0.00</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Side: Payment -->
+                    <div class="card">
+                        <h3 class="mb-2">Payment Method</h3>
+                        
+                        <!-- Simple Tab visual for mockups -->
+                        <div style="display:flex; gap:10px; margin-bottom: 1.5rem;">
+                            <div class="pay-tab" style="flex:1; border:2px solid var(--primary-green); padding:1rem; border-radius:var(--radius-sm); display:flex; align-items:center; gap:0.5rem; color:var(--primary-dark); font-weight:600; cursor:pointer;">
+                                <input type="radio" checked name="pay-method" value="credit" style="accent-color:var(--primary-green); pointer-events:none;"> Credit Card
+                            </div>
+                            <div class="pay-tab" style="flex:1; border:1px solid var(--border-color); padding:1rem; border-radius:var(--radius-sm); display:flex; align-items:center; gap:0.5rem; color:var(--text-muted); cursor:pointer;">
+                                <input type="radio" name="pay-method" value="wallet" style="accent-color:var(--primary-green); pointer-events:none;"> Digital Wallet
+                            </div>
+                        </div>
+
+                        <form id="payment-form">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <div style="position:relative;">
+                                    <input type="text" id="card-num" class="form-control" pattern="[0-9 ]{19}" maxlength="19" placeholder="1234 5678 9101 1121" required title="16 digit card number">
+                                    <i class="fa-regular fa-credit-card" style="position:absolute; right:1rem; top:50%; transform:translateY(-50%); color:var(--text-muted);"></i>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Card Holder Name</label>
+                                <input type="text" class="form-control" placeholder="Name on card" required>
+                            </div>
+                            <div class="split-layout" style="grid-template-columns: 1fr 1fr; gap:10px;">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="card-exp" class="form-control" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])/([0-9]{2})" maxlength="5" required title="Format MM/YY">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="card-cvv" class="form-control" placeholder="123" pattern="[0-9]{3}" maxlength="3" required title="3 digit CVV">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block mt-2" style="display:flex; justify-content:center; align-items:center; gap:0.5rem; font-size:1.1rem; padding:1rem;">
+                                <i class="fa-solid fa-lock"></i> Pay Securely
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <div id="notification-container"></div>
+    <!-- Loader logic is inside app.js -->
+    <div id="loader-overlay" class="hidden">
+        <div class="truck-container">
+            <i class="fa-solid fa-truck-fast truck-icon"></i>
+        </div>
+        <h3 style="margin-top:20px; color:var(--primary-green);">Processing...</h3>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

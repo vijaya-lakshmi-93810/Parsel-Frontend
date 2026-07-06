@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelPro - Home Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-home">
+    <div class="dashboard-layout hidden" id="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-box-open"></i> ParcelPro
+            </div>
+            <nav id="sidebar-nav" class="sidebar-nav">
+                <!-- Dynamically populated based on role -->
+            </nav>
+            <div class="sidebar-footer">
+                <div style="font-size:0.875rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-circle-user" style="font-size:1.5rem; color:var(--primary-green);"></i> <span id="nav-username"></span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-block" style="text-align:left;"><i class="fa-solid fa-right-from-bracket" style="margin-right:0.5rem;"></i> Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2 id="page-title">Dashboard Overview</h2>
+                <div style="color:var(--text-muted); display:flex; gap:1.5rem; align-items:center; font-size:1.2rem;">
+                    <i class="fa-regular fa-bell cursor-pointer hover-scale"></i>
+                    <i class="fa-regular fa-circle-user cursor-pointer hover-scale"></i>
+                </div>
+            </header>
+            
+            <div class="dashboard-content" id="app-container">
+                <div id="home-container">
+                    <!-- Dashboard Summary Cards dynamically populated -->
+                </div>
+
+                <!-- Marketing / Calculator for Customer Home -->
+                <div id="home-marketing-section" class="hidden animate-slide-up">
+                    <div class="split-layout mt-3">
+                        <div>
+                            <h3 class="mb-2" style="color: var(--primary-dark); font-weight: 800; font-size: 2rem; margin-bottom: 1.5rem;">Our Premium Services</h3>
+                            <div class="services-grid mb-3" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                                <div class="card hover-scale" style="text-align:center; padding:1.5rem;">
+                                    <i class="fa-solid fa-plane-departure" style="font-size:2.5rem; color:var(--primary-green); margin-bottom:1rem;"></i>
+                                    <h4 style="color: var(--text-main);">Express Air</h4>
+                                    <p class="text-muted" style="font-size:0.875rem;">Fastest delivery across the globe in 24-48 hours.</p>
+                                </div>
+                                <div class="card hover-scale" style="text-align:center; padding:1.5rem;">
+                                    <i class="fa-solid fa-truck-fast" style="font-size:2.5rem; color:var(--primary-green); margin-bottom:1rem;"></i>
+                                    <h4 style="color: var(--text-main);">Standard Ground</h4>
+                                    <p class="text-muted" style="font-size:0.875rem;">Reliable and cost-effective domestic shipping.</p>
+                                </div>
+                                <div class="card hover-scale" style="text-align:center; padding:1.5rem;">
+                                    <i class="fa-solid fa-shield-halved" style="font-size:2.5rem; color:var(--primary-green); margin-bottom:1rem;"></i>
+                                    <h4 style="color: var(--text-main);">Secure Packaging</h4>
+                                    <p class="text-muted" style="font-size:0.875rem;">High-quality materials to protect your fragile items.</p>
+                                </div>
+                                <div class="card hover-scale" style="text-align:center; padding:1.5rem;">
+                                    <i class="fa-solid fa-location-dot" style="font-size:2.5rem; color:var(--primary-green); margin-bottom:1rem;"></i>
+                                    <h4 style="color: var(--text-main);">Real-time Tracking</h4>
+                                    <p class="text-muted" style="font-size:0.875rem;">Monitor your parcel's journey live 24/7.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card pricing-calculator animate-slide-up" style="border: 1px solid var(--primary-green);">
+                            <h3 class="text-center mb-2"><i class="fa-solid fa-calculator" style="color:var(--primary-green);"></i> Quick Pricing</h3>
+                            <div class="form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="calc-weight" class="form-control" value="1" min="0.1" step="0.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Speed</label>
+                                <select id="calc-speed" class="form-control">
+                                    <option value="Standard">Standard</option>
+                                    <option value="Express">Express</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Packing</label>
+                                <select id="calc-pack" class="form-control">
+                                    <option value="Standard">Standard</option>
+                                    <option value="Premium">Premium</option>
+                                </select>
+                            </div>
+                            <div class="text-center mt-3">
+                                <p class="text-muted" style="font-size:0.875rem;">Estimated Cost</p>
+                                <div style="font-size: 2rem; font-weight: 700; color: var(--primary-dark);" id="calc-result">₹70.00</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>

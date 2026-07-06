@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelPro - Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="page-admin">
+    <div class="dashboard-layout hidden" id="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-box-open"></i> ParcelPro
+            </div>
+            <nav id="sidebar-nav" class="sidebar-nav"></nav>
+            <div class="sidebar-footer">
+                <div style="font-size:0.875rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-circle-user" style="font-size:1.5rem; color:var(--primary-green);"></i> <span id="nav-username"></span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-block" style="text-align:left;"><i class="fa-solid fa-right-from-bracket" style="margin-right:0.5rem;"></i> Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <!-- Simple Top Header -->
+            <header style="padding: 1.5rem 5%; display:flex; justify-content: flex-end;">
+                <div style="display:flex; gap: 2rem; align-items:center;">
+                    <a href="home.html" style="color:var(--text-muted); font-weight:600;">Home</a>
+                    <a href="#" style="color:var(--text-muted); font-weight:600;">Services</a>
+                    <a href="#" style="color:var(--text-muted); font-weight:600;">Gallery</a>
+                    <a href="support.html" style="color:var(--primary-green); font-weight:600;">Contact Us</a>
+                </div>
+            </header>
+
+            <div class="dashboard-content" id="app-container" style="display:flex; align-items:center; padding: 2rem 5%;">
+                <div class="split-layout" style="grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+                    <!-- Left Side: Text -->
+                    <div class="animate-slide-up">
+                        <h1 style="font-size: 4rem; line-height: 1.1; margin-bottom: 1.5rem; color: var(--primary-dark); font-weight: 800;">
+                            Our Customer<br>Support
+                        </h1>
+                        <p class="text-muted" style="font-size: 1.1rem; line-height: 1.6; margin-bottom: 2.5rem; max-width: 450px;">
+                            💬 Need a hand? Our support team is just a click away - here to help you 24/7.
+                        </p>
+                        <button class="btn btn-primary" onclick="window.location.href='mailto:support@ParcelPro.com'" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                            Contact Us
+                        </button>
+                    </div>
+
+                    <!-- Right Side: Image -->
+                    <div class="animate-slide-up" style="animation-delay: 0.1s;">
+                        <img src="assets/customer-support-illustration-concept_23152-154.avif" alt="Customer Support" style="width: 100%; height: auto; object-fit: contain;">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Public page version if not logged in -->
+    <div id="public-support-view" class="hidden">
+        <nav class="top-nav">
+            <div class="nav-brand">
+                <i class="fa-solid fa-box-open"></i> ParcelPro
+            </div>
+            <div class="nav-links">
+                <a href="home.html">Home</a>
+                <a href="#">Services</a>
+                <a href="#">Gallery</a>
+                <a href="support.html" class="active">Contact Us</a>
+            </div>
+        </nav>
+        <div style="padding: 5rem 10%; display:flex; align-items:center;">
+             <div class="split-layout" style="grid-template-columns: 1fr 1fr; align-items: center; gap: 4rem;">
+                    <div class="animate-slide-up">
+                        <h1 style="font-size: 4.5rem; line-height: 1.1; margin-bottom: 1.5rem; color: var(--primary-dark); font-weight: 800;">
+                            Our Customer<br>Support
+                        </h1>
+                        <p class="text-muted" style="font-size: 1.2rem; line-height: 1.6; margin-bottom: 2.5rem; max-width: 450px;">
+                            Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat.
+                        </p>
+                        <button class="btn btn-primary" onclick="window.location.href='login.html'" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+                            Contact Us
+                        </button>
+                    </div>
+                    <div class="animate-slide-up" style="animation-delay: 0.1s;">
+                        <img src="assets/customer-support-illustration-concept_23152-154.avif" alt="Customer Support" style="width: 100%; height: auto; object-fit: contain;">
+                    </div>
+                </div>
+        </div>
+    </div>
+
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+    <script>
+        // Inline script to handle public view if state is empty
+        const s = localStorage.getItem('appState');
+        if (!s || !JSON.parse(s).currentUser) {
+            document.getElementById('public-support-view').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

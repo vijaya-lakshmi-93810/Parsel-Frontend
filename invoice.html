@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcel Management System - Invoice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="page-payment">
+    <nav id="navbar" class="hidden">
+        <div class="nav-brand"><i class="fa-solid fa-box-open"></i> ParcelPro</div>
+        <div id="nav-links" class="nav-links"></div>
+        <div class="nav-user">
+            <span id="nav-username"></span>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </nav>
+    <div id="app-container">
+        <div class="card" style="max-width: 700px; margin: 0 auto; position:relative;" id="invoice-card">
+            <button class="btn btn-outline btn-sm" style="position:absolute; top:20px; right:20px;"
+                onclick="window.print()">
+                <i class="fa-solid fa-print"></i> Print
+            </button>
+            <h2 class="mb-3"><i class="fa-solid fa-file-invoice"></i> Invoice</h2>
+
+            <div
+                style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; border-bottom:1px solid #e5e7eb; padding-bottom:1rem; margin-bottom:1rem;">
+                <div>
+                    <strong>Booking ID:</strong> <span id="inv-booking-id"></span><br>
+                    <strong>Date:</strong> <span id="inv-date"></span><br>
+                    <strong>Payment Time:</strong> <span id="inv-payment-time"></span>
+                </div>
+                <div>
+                    <strong>Customer ID:</strong> <span id="inv-customer-id"></span><br>
+                    <strong style="color:var(--success-color);">Status: Paid</strong>
+                </div>
+            </div>
+
+            <h4>Delivery Details</h4>
+            <table style="width:100%; border-collapse: collapse; margin-top:1rem; margin-bottom:1.5rem;" class="mb-3">
+                <tbody>
+                    <tr>
+                        <td style="padding:0.5rem; border:1px solid var(--border-color); background:#F8FAFC; font-weight:500;">
+                            Receiver Name</td>
+                        <td style="padding:0.5rem; border:1px solid var(--border-color);" id="inv-recv-name"></td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.5rem; border:1px solid var(--border-color); background:#F8FAFC; font-weight:500;">
+                            Receiver Address</td>
+                        <td style="padding:0.5rem; border:1px solid #e5e7eb;" id="inv-recv-addr"></td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.5rem; border:1px solid var(--border-color); background:#F8FAFC; font-weight:500;">
+                            Receiver Pin & Mobile</td>
+                        <td style="padding:0.5rem; border:1px solid #e5e7eb;" id="inv-recv-pin-mob"></td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.5rem; border:1px solid var(--border-color); background:#F8FAFC; font-weight:500;">
+                            Parcel Details</td>
+                        <td style="padding:0.5rem; border:1px solid #e5e7eb;" id="inv-parcel-details"></td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.5rem; border:1px solid var(--border-color); background:#F8FAFC; font-weight:500;">
+                            Service Options</td>
+                        <td style="padding:0.5rem; border:1px solid #e5e7eb;" id="inv-service"></td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.5rem; border:1px solid var(--border-color); background:#F8FAFC; font-weight:500;">
+                            Pickup/Drop-off Time</td>
+                        <td style="padding:0.5rem; border:1px solid #e5e7eb;" id="inv-pickup"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="text-align:right; font-size:1.2rem;">
+                <strong>Total Cost: </strong> <span style="color:var(--primary-green); font-weight:700;"
+                    id="inv-amount"></span>
+            </div>
+
+            <div class="mt-3">
+                <button class="btn btn-primary" onclick="window.location.href='home.html'">Back to Home</button>
+            </div>
+        </div>
+    </div>
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

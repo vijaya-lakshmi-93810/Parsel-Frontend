@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelPro - Tracking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="page-tracking">
+    <div class="dashboard-layout hidden" id="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-box-open"></i> ParcelPro
+            </div>
+            <nav id="sidebar-nav" class="sidebar-nav"></nav>
+            <div class="sidebar-footer">
+                <div style="font-size:0.875rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-circle-user" style="font-size:1.5rem; color:var(--primary-green);"></i> <span
+                        id="nav-username"></span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-block" style="text-align:left;"><i
+                        class="fa-solid fa-right-from-bracket" style="margin-right:0.5rem;"></i> Logout</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2 id="page-title">Live Tracking</h2>
+                <div style="color:var(--text-muted); display:flex; gap:1.5rem; align-items:center; font-size:1.2rem;">
+                    <i class="fa-regular fa-bell cursor-pointer hover-scale"></i>
+                    <i class="fa-regular fa-circle-user cursor-pointer hover-scale"></i>
+                </div>
+            </header>
+
+            <div class="dashboard-content" id="app-container">
+                <div class="track-header">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: aliceblue;">Track Your Parcel</h2>
+                    <form id="track-form"
+                        style="display:flex; gap:10px; max-width: 500px; margin: 0 auto; background: white; padding: 0.5rem; border-radius: 50px; box-shadow: var(--shadow-sm);">
+                        <input type="text" id="track-id" class="form-control"
+                            style="border: none; box-shadow: none; background: transparent;"
+                            placeholder="Enter Tracking Number (e.g., SP...)" required>
+                        <button type="submit" class="btn btn-primary"
+                            style="border-radius: 50px; padding: 0.5rem 1.5rem;"><i
+                                class="fa-solid fa-magnifying-glass"></i></button>
+                    </form>
+                </div>
+
+                <div id="track-result"
+                    style="position: relative; z-index: 10; margin-top: -6rem; padding-bottom: 2rem;"></div>
+                <div id="officer-track-panel"></div>
+            </div>
+        </main>
+    </div>
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

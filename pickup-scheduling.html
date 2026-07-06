@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcel Management System - Pickup Scheduling</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="page-admin">
+    <nav id="navbar" class="hidden">
+        <div class="nav-brand"><i class="fa-solid fa-box-open"></i> ParcelPro</div>
+        <div id="nav-links" class="nav-links"></div>
+        <div class="nav-user">
+            <span id="nav-username"></span>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </nav>
+    <div id="app-container">
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h2><i class="fa-solid fa-truck"></i> Schedule Pickup</h2>
+            <form id="pickup-search-form">
+                <div class="form-group mt-2">
+                    <label>Search Customer Booking ID</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="pickup-id" class="form-control" placeholder="Booking ID..." required>
+                        <button type="submit" class="btn btn-outline">Search</button>
+                    </div>
+                </div>
+            </form>
+            <div id="pickup-details" class="hidden">
+                <div class="card mt-2 mb-2">
+                    <p><strong>Customer:</strong> <span id="pk-cust"></span></p>
+                    <p><strong>Address:</strong> <span id="pk-addr"></span></p>
+                    <p><strong>Current Status:</strong> <span id="pk-status"></span></p>
+                </div>
+                <form id="pickup-save-form">
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                        <div class="form-group">
+                            <label>Select Date</label>
+                            <input type="date" id="pk-date" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Time</label>
+                            <input type="time" id="pk-time" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-2">Save Pickup Schedule</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

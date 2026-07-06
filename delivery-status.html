@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcel Management System - Delivery Status</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="page-admin">
+    <nav id="navbar" class="hidden">
+        <div class="nav-brand"><i class="fa-solid fa-box-open"></i> ParcelPro</div>
+        <div id="nav-links" class="nav-links"></div>
+        <div class="nav-user">
+            <span id="nav-username"></span>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </nav>
+    <div id="app-container">
+        <div class="card" style="max-width: 600px; margin: 0 auto;">
+            <h2><i class="fa-solid fa-boxes-packing"></i> Update Delivery Status</h2>
+            <form id="del-search-form">
+                <div class="form-group mt-2">
+                    <label>Search Booking ID</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="del-id" class="form-control" placeholder="Booking ID..." required>
+                        <button type="submit" class="btn btn-outline">Search</button>
+                    </div>
+                </div>
+            </form>
+            <div id="del-details" class="hidden">
+                <div class="card mt-2 mb-2">
+                    <p><strong>Current Status:</strong> <span id="dl-status"
+                            style="font-weight:600; color:var(--primary-green)"></span></p>
+                    <div class="mt-2" id="dl-timeline" style="font-size:0.85rem;"></div>
+                </div>
+                <form id="del-save-form">
+                    <div class="form-group">
+                        <label>Update Status To:</label>
+                        <select id="dl-new-status" class="form-control" required>
+                            <option value="Picked up">Picked up</option>
+                            <option value="In Transit">In Transit</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Returned">Returned</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-2">Update Status</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>

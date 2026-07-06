@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParcelPro - Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body class="page-booking">
+    <div class="dashboard-layout hidden" id="dashboard-layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fa-solid fa-box-open"></i> ParcelPro
+            </div>
+            <nav id="sidebar-nav" class="sidebar-nav"></nav>
+            <div class="sidebar-footer">
+                <div style="font-size:0.875rem; margin-bottom:1rem; display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-circle-user" style="font-size:1.5rem; color:var(--primary-green);"></i> <span id="nav-username"></span>
+                </div>
+                <button id="logout-btn" class="btn btn-sm btn-block" style="text-align:left;"><i class="fa-solid fa-right-from-bracket" style="margin-right:0.5rem;"></i> Logout</button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="dashboard-header">
+                <h2 id="page-title">Book a Shipment</h2>
+                <div style="color:var(--text-muted); display:flex; gap:1.5rem; align-items:center; font-size:1.2rem;">
+                    <i class="fa-regular fa-bell cursor-pointer hover-scale"></i>
+                    <i class="fa-regular fa-circle-user cursor-pointer hover-scale"></i>
+                </div>
+            </header>
+            
+            <div class="dashboard-content" id="app-container">
+                <div class="card mb-3" style="padding: 1.5rem 3rem;">
+                    <div class="stepper">
+                        <div class="step completed">
+                            <div class="step-number"><i class="fa-solid fa-check"></i></div>
+                            <span>Sender Info</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step active">
+                            <div class="step-number">2</div>
+                            <span>Recipient Info</span>
+                        </div>
+                        <div class="step-line"></div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <span>Contact & Review</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="booking-form" class="split-layout">
+                    <!-- Form Fields Left Side -->
+                    <div class="card">
+                        <h3 class="mb-2">Recipient Info</h3>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="bk-recv-name" class="form-control" placeholder="Recipient Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <input type="text" id="bk-recv-address" class="form-control" placeholder="Enter full address" required>
+                        </div>
+                        <div class="split-layout" style="grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label>Pin Code</label>
+                                <input type="text" id="bk-recv-pin" class="form-control" placeholder="ZIP / Pin Code" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Contact</label>
+                                <input type="text" id="bk-recv-contact" class="form-control" placeholder="Mobile / Email" required>
+                            </div>
+                        </div>
+
+                        <hr style="border:0; border-top:1px solid var(--border-color); margin: 2rem 0;">
+
+                        <h3 class="mb-2">Parcel Details</h3>
+                        <div class="split-layout" style="grid-template-columns:1fr 1fr; gap:1rem;">
+                            <div class="form-group">
+                                <label>Weight (kg)</label>
+                                <input type="number" id="bk-size-wt" class="form-control" value="1" min="0.1" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <input type="text" id="bk-desc" class="form-control" placeholder="e.g. Electronics, Documents" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Speed</label>
+                                <select id="bk-speed" class="form-control" required>
+                                    <option value="Standard">Standard</option>
+                                    <option value="Express">Express</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Packaging</label>
+                                <select id="bk-pack" class="form-control" required>
+                                    <option value="Standard">Standard</option>
+                                    <option value="Premium">Premium</option>
+                                    <option value="Fragile">Fragile Handling</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Sender Fields for app.js state -->
+                        <input type="hidden" id="bk-sender-name">
+                        <input type="hidden" id="bk-sender-contact">
+                        <textarea id="bk-sender-address" style="display:none;"></textarea>
+                    </div>
+
+                    <!-- Order Summary Right Side -->
+                    <div>
+                        <div class="card" style="position:sticky; top:2rem;">
+                            <h3 class="mb-2">Order Summary</h3>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;" class="text-muted">
+                                <span>Base Cost</span>
+                                <span>₹50.00</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;" class="text-muted">
+                                <span>Weight Surcharge</span>
+                                <span>Calculated</span>
+                            </div>
+                            <hr style="border:0; border-top:1px solid var(--border-color); margin: 1rem 0;">
+                            <div style="display:flex; justify-content:space-between; font-weight:700; font-size:1.25rem; color:var(--primary-dark); margin-bottom:1.5rem;">
+                                <span>Total</span>
+                                <span>₹<span id="bk-cost">0.00</span></span>
+                            </div>
+                            
+                            <!-- Placeholder Map -->
+                            <div style="background:#e5e7eb; height:150px; border-radius:var(--radius-sm); margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center; color:var(--text-muted); position:relative;">
+                                <i class="fa-solid fa-route" style="font-size:3rem; opacity:0.3;"></i>
+                                <svg style="position:absolute; width:80%; height:80%; top:10%; left:10%; pointer-events:none;" viewBox="0 0 100 50">
+                                    <path d="M10,40 Q30,10 50,25 T90,10" fill="none" stroke="var(--primary-dark)" stroke-width="2" stroke-dasharray="4,4"/>
+                                    <circle cx="10" cy="40" r="4" fill="var(--primary-green)"/>
+                                    <circle cx="90" cy="10" r="4" fill="var(--error-color)"/>
+                                </svg>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+</html>

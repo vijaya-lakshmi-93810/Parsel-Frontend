@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parcel Management System - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="page-login">
+    <nav id="navbar" class="hidden">
+        <div class="nav-brand"><i class="fa-solid fa-box-open"></i> ParcelPro</div>
+        <div id="nav-links" class="nav-links"></div>
+        <div class="nav-user">
+            <span id="nav-username"></span>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </nav>
+    <div id="app-container" style="height: 100vh; overflow: hidden; display: flex;">
+        <!-- Left Side: Branding / Illustration -->
+        <div style="flex: 1; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 4rem; background: #0A192F; border-right: 1px solid var(--border-color);" class="hidden-mobile">
+            <!-- Animated decorative elements -->
+            <div class="animate-float" style="position: absolute; right: -5%; bottom: -5%; width: 90%; text-align: right; opacity: 0.9; pointer-events: none; z-index: 1;">
+                <img src="assets/Delivery Management System.png" alt="Delivery Illustration" style="max-width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));">
+            </div>
+            
+            <div style="position: relative; z-index: 10; max-width: 500px;" class="animate-slide-up">
+                <div style="font-size: 2.5rem; font-weight: 800; color: var(--primary-green); display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+                    <i class="fa-solid fa-box-open"></i> ParcelPro
+                </div>
+                <h1 style="font-size: 3.5rem; color: white; line-height: 1.1; margin-bottom: 1.5rem;">Logistics,<br>Elevated.</h1>
+                <p style="font-size: 1.25rem; color: var(--text-muted); line-height: 1.6;">Experience real-time tracking, seamless scheduling, and robust delivery management all in one modern platform.</p>
+            </div>
+        </div>
+
+        <!-- Right Side: Login Form -->
+        <div style="flex: 1; display: flex; align-items: center; justify-content: center; background: #F4F7FE;">
+            <div style="max-width: 450px; width: 100%; padding: 2.5rem;">
+                <div class="card auth-card" style="background: #FFFFFF; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid var(--border-color); width: 100%;">
+                    <div class="auth-tabs animate-slide-up">
+                        <div class="auth-tab active hover-glow" id="tab-customer">Customer Login</div>
+                        <div class="auth-tab hover-glow" id="tab-officer">Officer Login</div>
+                    </div>
+                    <h2 class="text-center mb-2 animate-slide-up animate-delay-1">Welcome Back</h2>
+                    <form id="login-form">
+                        <div class="form-group animate-slide-up animate-delay-2">
+                            <label for="username">User ID</label>
+                            <input type="text" id="username" class="form-control"
+                                placeholder="Enter username (min 5, max 20 chars)" required minlength="5" maxlength="20">
+                        </div>
+                        <div class="form-group animate-slide-up animate-delay-3">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" class="form-control" placeholder="Enter password" required
+                                maxlength="30">
+                            <span class="form-text">Max 30 chars, min 1 uppercase, 1 lowercase, 1 special char</span>
+                        </div>
+                        <div id="login-error" class="error-text mb-1 hidden"></div>
+                        <div class="animate-slide-up animate-delay-4">
+                            <button type="submit" class="btn btn-primary btn-block mb-2">Login</button>
+                            <p class="text-center text-muted" id="login-register-link">Don't have an account? <a
+                                    href="register.html">Register here</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="notification-container"></div>
+    <script src="app.js"></script>
+</body>
+
+</html>
